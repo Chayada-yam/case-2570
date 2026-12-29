@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>คดีปี 2570 หายไป</title>
-<meta name="claude:search" content="เกมนักสืบปีใหม่สำหรับคู่รัก เวลาค้างที่ 23:59 ผู้เล่นไขคดีสลับกับมินิเกม จับโกหก ไล่ล่าโจร ขูดคูปอง และทำภารกิจนอกจอด้วยกัน ง้อบอส แล้วพูดบอกรักให้พลุขึ้น ปิดท้ายด้วยการเปิดหน้ากากหัวหน้าโจร เปิดเกมด้วยฉากมือถือสองเครื่องวางชิดกันให้ตัวละครเดินข้ามจอ ภาพพิกเซลกลางคืนโทนเขียวหัวเป็ดกับชมพูปะการัง New Year couple puzzle, minigames, voice, fireworks.">
+<meta name="claude:search" content="เกมนักสืบปีใหม่สำหรับคู่รัก เวลาค้างที่ 23:59 ผู้เล่นไขคดีสลับกับมินิเกม จับโกหก ไล่ล่าโจร ขูดคูปอง และทำภารกิจนอกจอด้วยกัน ง้อบอส แล้วหมุนเข็มนาฬิกาให้ถึงเที่ยงคืนจนพลุขึ้น ปิดท้ายด้วยการเปิดหน้ากากหัวหน้าโจร เปิดเกมด้วยฉากมือถือสองเครื่องวางชิดกันให้ตัวละครเดินข้ามจอ ภาพพิกเซลกลางคืนโทนเขียวหัวเป็ดกับชมพูปะการัง New Year couple puzzle, minigames, clock, fireworks.">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07303a;--deep:#052229;--mid:#0e4a56;--ink:#fff1d9;--soft:#b9d6d3;--hot:#ff6f7d;--sun:#ffd08a}
@@ -147,7 +147,7 @@ button.on{background:var(--sun);color:var(--deep);box-shadow:0 5px 0 #b5823f}
 <style>#msg,#keys{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#msg div{display:grid;justify-items:center;gap:6px;width:56px;font-size:20px;font-weight:600;color:var(--sun);min-height:92px;align-content:start}#msg canvas{width:52px;height:52px;background:var(--deep);border-radius:8px}#keys{display:grid;grid-template-columns:repeat(3,96px)}#keys button{padding:6px;min-height:84px;display:grid;place-items:center;font-size:22px}#keys canvas{width:52px;height:52px}#sy button{padding:10px 18px}</style>
 <section class="s" id="cipher" hidden>
   <h2>จดหมายลับ</h2>
-  <p>แตะการ์ดเพื่อแอบดูว่าแต่ละรูปแปลว่าอะไร การ์ดเปิดได้ทีละใบ<br>แล้วแตะคำแปลข้อความตามลำดับ</p>
+  <p>แตะการ์ดดูว่ารูปไหนแปลว่าอะไร แล้วเรียงคำให้ถูก</p>
   <div id="msg"></div>
   <p class="say" id="cSay" aria-live="polite"></p>
   <div id="keys"></div>
@@ -191,18 +191,18 @@ button.on{background:var(--sun);color:var(--deep);box-shadow:0 5px 0 #b5823f}
   <div class="row" id="msB"></div>
 </section>
 
-<style>#loves{display:flex;gap:16px;justify-content:center}#loves canvas{width:56px;height:48px}#typeRow{display:flex;gap:10px;justify-content:center;width:100%}#typed{font:400 17px Mitr,Tahoma,sans-serif;min-height:50px;width:min(220px,60%);border:0;border-radius:12px;padding:8px 16px;background:var(--ink);color:#3b2027}</style>
+<style>#voice .time{font-size:clamp(54px,16vw,80px)}#ck{width:min(340px,100%,44vh);aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%}#loves{display:flex;gap:10px;justify-content:center}#loves b{min-width:78px;background:var(--deep);color:var(--mid);border-radius:10px;padding:6px 14px;font-size:20px;font-weight:600}#loves .ok{background:var(--hot);color:var(--deep)}</style>
 <section class="s" id="voice" hidden>
   <div class="time" id="vt">23:59</div>
-  <h2>พูดว่า “รักอ้วน”</h2>
-  <p>ไม่ต้องเสียงดัง แค่พูดให้ครบ 3 ครั้ง แล้วเวลาจะเดินต่อ</p>
-  <div id="loves"><canvas></canvas><canvas></canvas><canvas></canvas></div>
+  <h2>หมุนเวลาให้ถึงเที่ยงคืน</h2>
+  <p>หมุนตามเข็มนาฬิกา 3 รอบ ปล่อยมือแล้วเข็มจะไหลกลับ</p>
+  <canvas id="ck" tabindex="0" role="img" aria-label="หน้าปัดนาฬิกา ใช้นิ้วหมุนตามเข็ม หรือกดลูกศรขวา"></canvas>
+  <div id="loves"></div>
   <p class="say" id="vSay" aria-live="polite"></p>
-  <button id="mic">แตะแล้วพูด</button>
-  <form id="typeRow"><input id="typed" aria-label="พิมพ์คำว่ารักอ้วน" placeholder="หรือพิมพ์ตรงนี้" autocomplete="off"><button class="alt">ส่ง</button></form>
+  <button class="alt" id="help" hidden>ให้แยมช่วยหมุน</button>
 </section>
 
-<style>#rv{width:min(420px,100%);height:min(46vh,340px);border-radius:14px;cursor:pointer}#clues{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#clues span{background:var(--deep);border-radius:8px;padding:6px 14px;color:var(--soft)}</style>
+<style>#rv{width:min(420px,100%);height:min(46vh,340px);border-radius:14px;cursor:pointer}#clues{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#clues .ok{background:var(--sun)!important;color:var(--deep)!important}#clues span{background:var(--deep);border-radius:8px;padding:6px 14px;color:var(--soft)}</style>
 <section class="s" id="reveal" hidden>
   <h2 id="rT"></h2>
   <p id="rP" aria-live="polite"></p>
@@ -234,7 +234,8 @@ button.on{background:var(--sun);color:var(--deep);box-shadow:0 5px 0 #b5823f}
 
 <style>
 #prog{position:fixed;top:0;left:0;right:0;height:46px;background:var(--deep);z-index:4;padding:0 18px}#prog i{position:absolute;left:18px;right:18px;bottom:9px;height:5px;border-radius:3px;background:var(--mid)}#prog canvas{position:absolute;bottom:13px;width:24px;height:32px;left:18px;transition:left .8s}#prog b{position:absolute;right:18px;bottom:16px;font:700 14px Silkscreen,monospace;color:var(--sun)}
-.play .s{padding-top:64px}
+.play .s{padding:56px 14px 10px;gap:12px}
+@media(max-height:800px){.play .s{gap:9px}.play h2{font-size:23px}.play .s p{font-size:15px;line-height:1.5}.play button{min-height:46px;font-size:16px;padding:8px 18px}.play #pad{gap:9px}.play #pad button{min-height:50px;padding:0}.play #keys button{min-height:64px;padding:2px}.play #keys canvas,.play #msg canvas{width:44px;height:44px}.play #msg div{min-height:78px}.play #hud{padding-bottom:6px;font-size:14px}.play #mem{min-height:48px;padding:5px 6px 0}.play #boss{gap:8px;padding-top:6px}.play #gameBox{padding:9px}.play #kSay{min-height:28px}.play .say{min-height:23px}.play #duo button{width:84px;height:84px;padding:0}.play #found i{width:36px;height:38px;line-height:38px;font-size:22px}.play #voice .time{font-size:46px}.play #loves b{padding:3px 12px;font-size:18px}.play #list span,.play #clues span{padding:3px 11px;font-size:15px}}
 #tz{position:fixed;left:12px;top:52px;z-index:6;display:flex;align-items:flex-end;gap:8px;pointer-events:none;transform:translateY(-160px);transition:transform .25s;max-width:min(360px,calc(100% - 24px))}#tz.in{transform:none}#tz canvas{flex:none;width:72px;height:72px}#tz span{background:var(--ink);color:#3b2027;border-radius:14px 14px 14px 2px;padding:9px 15px;margin-bottom:20px;box-shadow:0 4px 0 #03181d}
 #stamp{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(5,34,41,.6);pointer-events:none}#stamp b{font-size:clamp(38px,11vw,64px);font-weight:600;color:var(--hot);border:7px solid var(--hot);border-radius:14px;padding:4px 28px;background:var(--ink);transform:rotate(-9deg);animation:st .25s ease-in}@keyframes st{from{transform:rotate(-9deg) scale(2.4);opacity:0}}
 </style>
@@ -269,12 +270,12 @@ const FLOW=['lock','room','g0','m0','kitchen','g1','c0','dark','g2','m1','name',
 let cur='home';
 const save=s=>{try{localStorage.setItem('ny70',s)}catch{}}, load=()=>{try{return localStorage.getItem('ny70')}catch{}};
 function show(id,keep){
-  if(cur==='voice'&&id!=='voice')stopMic();
+  
   cur=id;document.querySelectorAll('.s').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0);
   if(id==='home'&&!keep){step='';save('home')}
   const fl=FLOW.includes(step)&&step!=='end'&&!['home','two','meet'].includes(id);document.body.classList.toggle('play',fl);$('prog').hidden=!fl;if(!fl)$('tz').classList.remove('in');if(fl)progress();
   if(id==='voice')resetVoice();
-  CASE[id]?.();
+  CASE[id]?.();fitS(true);
   if(id==='two')history.replaceState(null,'','#two');else if(location.hash)history.replaceState(null,'',location.pathname);
 }
 const shake=e=>{e.classList.remove('shake');e.offsetWidth;e.classList.add('shake');tease('wrong')};
@@ -283,7 +284,7 @@ function go(k){step=k;save(k);$('tz').classList.remove('in');const n=+k[1];if(/^
 const CASES=['lock','room','kitchen','dark','name','cipher'];let going=false;
 function adv(from){if(step!==from||going)return;const nx=FLOW[FLOW.indexOf(from)+1],i=CASES.indexOf(from);if(i<0)return go(nx);
   going=true;$('stamp').hidden=false;$('stamp').firstChild.textContent=`ปิดคดีที่ ${i+1}`;setTimeout(()=>{$('stamp').hidden=true;going=false;if(step===from)go(nx)},950)}
-function progress(){const p=FLOW.indexOf(step)/(FLOW.length-1),v=$('prog').querySelector('canvas'),c=v.getContext('2d');c.clearRect(0,0,48,64);man(c,PIK,0,64,4,P1,0);v.style.left=`calc(18px + (100% - 100px) * ${p})`}
+function progress(){const p=FLOW.indexOf(step)/(FLOW.length-1),v=$('prog').querySelector('canvas'),c=v.getContext('2d');c.clearRect(0,0,48,64);man(c,PIK,0,64,4,P1,0);v.style.left=`calc(18px + (100% - 134px) * ${p})`}
 /* แยมโผล่มาแซว */
 const TZ={wrong:['แค่นี้ก็ไม่รู้เหรออ้วน','แยมเห็นนะ','ตั้งใจหน่อยสิอ้วน','ผิดแบบมั่นใจมาก','จะช่วยก็ได้ แต่ขอหอมก่อน'],win:['เก่งมากอ้วนของแยม','โอ้โห ไม่ธรรมดา','แบบนี้ต้องให้รางวัล','เท่จัง'],lose:['โอ๋ๆ เอาใหม่นะ','แยมแอบขำอยู่','ไม่เป็นไร แยมก็แพ้'],skip:['อ้าว หนีเหรอ','ข้ามเลยเหรออ้วน จดไว้แล้วนะ'],hint:['ใบ้ให้ก็ได้ ติดหนี้แยมหนึ่งอย่าง'],idle:['หลับยังอ้วน','คิดนานจัง แยมหิวแล้ว','ยังอยู่ไหม แยมรออยู่']};
 let tzT=0,tzL='',lastTap=Date.now();
@@ -299,7 +300,7 @@ const LEG=[['..PPP..PPP..','..KKK..KKK..'],['...PPPPPP...','....KKKK....']];
 const base={H:'#33202a',S:'#ffd2ae',E:'#33202a',C:'#ff9b98',M:'#c94f5c',K:'#fff1d9'};
 const P1={...base,T:'#ffd08a',P:'#2b5f8a'},P2={...base,H:'#5a2f2b',T:'#ff6f7d',P:'#ffd2ae',K:'#c94f5c'};
 const HEART=['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'];
-function px(c,map,x,y,s,pal,flip){map.forEach((r,j)=>{for(let i=0;i<r.length;i++){const k=r[flip?r.length-1-i:i];if(k!=='.'){c.fillStyle=pal[k];c.fillRect(Math.round(x+i*s),Math.round(y+j*s),Math.ceil(s),Math.ceil(s))}}})}
+function px(c,map,x,y,s,pal,flip){map.forEach((r,j)=>{for(let i=0;i<r.length;i++){const k=r[flip?r.length-1-i:i];if(k!=='.'){c.fillStyle=pal[k];c.fillRect(Math.round(x+i*s),Math.round(y+j*s),Math.ceil(s)+.6,Math.ceil(s)+.6)}}})}
 const man=(c,m,x,foot,s,pal,f,flip)=>px(c,[...m,...LEG[f]],x,foot-16*s,s,pal,flip);
 const rnd=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
 
@@ -314,6 +315,17 @@ function scene(c,w,h,ox,t,g){
   c.fillStyle='#6d363b';for(let k=Math.floor(ox/44);k<(ox+w)/44+1;k++)c.fillRect(k*44-ox,g+16+(k&1)*20,26,6);
 }
 function fit(cv){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,h]}
+
+/* ย่อภาพให้ทุกด่านพอดีจอเดียว ไม่ต้องเลื่อน */
+const MEDIA={room:['#room svg',.9,440,170],kitchen:['#kitchen svg',.9,440,170],dark:['#dark svg',.9,440,170],game:['#cv',0,400,150],voice:['#ck',1,340,170],reveal:['#rv',0,340,150],mission:['#mc',0,220,110]};
+let fitCap=1e4,fitQ=0;
+function fitS(fresh){const el=$(cur),m=MEDIA[cur],H=document.documentElement.clientHeight;if(!el||!document.body.classList.contains('play'))return;if(fresh)fitCap=1e4;
+  if(!m){el.style.zoom='';const o=el.scrollHeight;if(o>H+1&&['lock','name','cipher'].includes(cur))el.style.zoom=Math.max(.7,H/o*.985);return}
+  const v=document.querySelector(m[0]),set=h=>{v.style.height=h+'px';if(m[1])v.style.width=h*m[1]+'px'},wide=Math.min(560,el.clientWidth-28),top=Math.min(m[2],m[1]?wide/m[1]:m[2]);
+  el.style.minHeight='0';set(60);const rest=el.scrollHeight-60;el.style.minHeight='';const h=Math.max(m[3],Math.min(top,fitCap,Math.floor(H-rest)));fitCap=h;set(h)}
+const fitRO=new ResizeObserver(()=>{cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(()=>fitS())});
+document.querySelectorAll('.s>*:not(svg):not(canvas):not(#gameBox),#gameBox>*:not(canvas)').forEach(e=>fitRO.observe(e));
+addEventListener('resize',()=>fitS(true));document.fonts?.ready.then(()=>fitS(true));
 
 /* พลุ */
 let parts=[];const COL=['#ff6f7d','#ffd08a','#fff1d9','#7fe0cf','#ff9a7d'];
@@ -488,7 +500,7 @@ const GAMES=[
 ];
 const bossG={draw(c,dt,t){scene(c,W,HH,0,t,HH-50);const s=5+B.mad*2.2;man(c,PIK,W*.2-24,HH-50,4.5,P1,0);man(c,SUAY,W*.66-6*s,HH-50,s,P2,0,true);const y=HH-50-16*s-22;B.mad>0?mid(c,CLOUD,W*.66,Math.max(24,y),4+B.mad,CP):mid(c,HEART,W*.66,y+Math.sin(t*4)*5,6)},down(){}};
 let B={i:0,mad:3},act=null;const keys={};
-function open(){$('lie').hidden=$('next').hidden=$('skip').hidden=$('boss').hidden=true;$('gameBox').hidden=false;W=$('cv').clientWidth;HH=$('cv').clientHeight;over=dead=false;fails=0;wet=[];$('gameBox').scrollIntoView({block:'center'})}
+function open(){$('lie').hidden=$('next').hidden=$('skip').hidden=$('boss').hidden=true;$('gameBox').hidden=false;fitS(true);HH=380;W=$('cv').clientWidth*380/$('cv').clientHeight;over=dead=false;fails=0;wet=[];}
 function play(i){S=null;act=null;gi=i;const g=GAMES[gi];open();act=g;$('gt').textContent=g.n;$('month').textContent=C.months[gi*2][0]+' – '+C.months[gi*2+1][0];say(g.how);$('skip').hidden=false;act=null;g.init();act=g}
 $('lie').onclick=()=>GAMES[0].pick();
 function lose(m){if(over)return;over=dead=true;fails++;tease('lose');say(m+' แตะจอเพื่อลองใหม่ รอบนี้ง่ายขึ้นนิดนึง');deadAt=performance.now()}
@@ -496,37 +508,45 @@ let deadAt=0;
 function win(m){if(over)return;over=true;tease('win',m);for(let i=0;i<4;i++)burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4),.5);$('mem').textContent=`${C.months[gi*2][1]} · ${C.months[gi*2+1][1]}`;cnt('ผ่านแล้ว');$('skip').hidden=true;$('next').hidden=false}
 $('next').onclick=()=>adv(step);$('skip').onclick=()=>{over=true;const k=step;adv(k);tease('skip')};
 function bossStart(){open();B={i:0,mad:3};act=bossG;$('gt').textContent='บอสงอน';$('month').textContent='สิ้นปี 2569';ask()}
-const XY=e=>{const r=$('cv').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const XY=e=>{const r=$('cv').getBoundingClientRect();const k=380/r.height;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
 $('cv').onpointerdown=e=>{e.preventDefault();try{$('cv').setPointerCapture(e.pointerId)}catch{}if(act&&dead){if(performance.now()-deadAt>700){dead=over=false;wet=[];act.init();if(act!==GAMES[0])say(act.how)}return}if(act&&!over)act.down(...XY(e))};
 $('cv').onpointermove=e=>{if(act?.move&&!over)act.move(...XY(e))};
 addEventListener('keydown',e=>{if(cur!=='game'||!act)return;if(e.key==='ArrowLeft'){keys.l=true;if(!over&&!e.repeat)act.mv?.(-1)}if(e.key==='ArrowRight'){keys.r=true;if(!over&&!e.repeat)act.mv?.(1)}});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keys.l=false;if(e.key==='ArrowRight')keys.r=false});
-function game(dt,t){if(!act)return;const D=dead;const[c,w,h]=fit($('cv'));W=w;HH=h;act.draw(c,over?0:dt,t);if(D){c.fillStyle='rgba(5,34,41,.72)';c.fillRect(0,0,W,HH);c.fillStyle='#fff1d9';c.textAlign='center';c.font='600 28px Mitr,Tahoma,sans-serif';c.fillText('ลองใหม่อีกที',W/2,HH/2+8)}
+function game(dt,t){if(!act)return;const D=dead;const[c,w,h]=fit($('cv')),Z=h/380;W=w/Z;HH=380;c.scale(Z,Z);act.draw(c,over?0:dt,t);if(D){c.fillStyle='rgba(5,34,41,.72)';c.fillRect(0,0,W,HH);c.fillStyle='#fff1d9';c.textAlign='center';c.font='600 28px Mitr,Tahoma,sans-serif';c.fillText('ลองใหม่อีกที',W/2,HH/2+8)}
   wet=wet.filter(p=>(p.l-=dt)>0);for(const p of wet){p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;c.fillStyle=p.c;c.fillRect(p.x,p.y,6,6)}}
 function ask(){const q=C.boss[B.i];cnt(`ข้อ ${B.i+1}/${C.boss.length}`);say(q[0]);$('boss').hidden=false;$('boss').innerHTML=q[1].map((a,i)=>`<button class="alt" data-i="${i}">${a}</button>`).join('')}
 $('boss').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const q=C.boss[B.i];
   if(+i===q[2]){B.i++;B.mad=3-B.i;if(B.i<C.boss.length)ask();else{$('boss').hidden=true;say('หายงอนแล้ว ไปเอาปีใหม่คืนกัน');setTimeout(()=>{adv('boss')},1900)}}
   else{B.mad=Math.min(5,B.mad+.6);e.target.disabled=true;e.target.style.opacity=.45;say('งอนหนักกว่าเดิม ลองใหม่ '+q[0]);tease('skip','ตอบแบบนี้ได้ไงอ้วน')}};
 
-/* ด่าน 5 ฟังคำว่า รักอ้วน */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition,LOVE=/รัก.{0,8}?(อ้วน|อวน|อ่วน)/;
-let rec=null,hear=false,love=0,done=false;
-const drawLove=()=>$('loves').querySelectorAll('canvas').forEach((v,i)=>{v.width=56;v.height=48;px(v.getContext('2d'),HEART,0,0,8,{X:i<love?'#ff6f7d':'#0e4a56'})});
-function micIdle(){hear=false;$('mic').disabled=false;$('mic').textContent=love?'แตะแล้วพูดอีกครั้ง':'แตะแล้วพูด'}
-function stopMic(){hear=false;const r=rec;rec=null;try{r?.abort()}catch{}}
-function resetVoice(){love=0;done=false;$('vt').textContent='23:59';$('vSay').textContent='';$('typed').value='';$('mic').hidden=!SR;$('typeRow').hidden=false;micIdle();drawLove()}
-function noMic(){stopMic();$('mic').hidden=true;$('vSay').textContent='เครื่องนี้ฟังเสียงไม่ได้ พิมพ์คำว่า รักอ้วน แทนได้นะ'}
-function loved(){if(done)return;love++;drawLove();for(let i=0;i<love*2;i++)burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.35),.3+love*.2);$('vSay').textContent=['ได้ยินแล้ว ขออีกที','เขินแล้วนะ อีกครั้งเดียว','รักเหมือนกัน'][love-1];
-  if(love>=3){done=true;stopMic();$('mic').hidden=$('typeRow').hidden=true;$('vt').textContent='00:00';yearBurst();setTimeout(()=>{adv('voice')},3800)}}
-function listen(){const r=rec=new SR();let hit=false;r.lang='th-TH';r.interimResults=true;r.maxAlternatives=4;
-  r.onresult=e=>{if(hit||rec!==r)return;let first='';for(const q of e.results){first+=q[0].transcript;for(const a of q)if(LOVE.test(a.transcript.replace(/\s/g,'')))hit=true}
-    if(LOVE.test(first.replace(/\s/g,'')))hit=true;
-    if(hit){loved();try{r.stop()}catch{}}else if(e.results[e.results.length-1].isFinal)$('vSay').textContent=`ได้ยินว่า “${first.trim()}” ยังไม่ใช่นะ`};
-  r.onerror=e=>{if(rec!==r)return;if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error))noMic();else if(e.error==='network'){hear=false;$('vSay').textContent='เน็ตสะดุด ลองแตะพูดอีกครั้ง'}else if(e.error==='no-speech'){hear=false;$('vSay').textContent='ยังไม่ได้ยินเลย แตะแล้วพูดอีกครั้งนะ'}};
-  r.onend=()=>{if(rec!==r||done)return;if(hear)setTimeout(()=>{if(rec===r&&hear&&!done)try{listen()}catch{micIdle()}},300);else micIdle()};
-  r.start()}
-$('mic').onclick=()=>{hear=true;$('mic').disabled=true;$('mic').textContent='กำลังฟังอยู่';$('vSay').textContent='พูดว่า รักอ้วน';try{listen()}catch{noMic()}};
-$('typeRow').onsubmit=e=>{e.preventDefault();if(LOVE.test($('typed').value.replace(/\s/g,'')))loved();else $('vSay').textContent='ยังไม่ใช่คำนี้นะ';$('typed').value=''};
+/* ด่านสุดท้าย หมุนเข็มนาฬิกา 3 รอบ */
+const LW=['รัก','อ้วน','ที่สุด'],TAU=Math.PI*2;let love=0,done=false,K={a:0,drag:null,cat:0,seen:-1,t:0,pop:0};
+const drawLove=()=>$('loves').innerHTML=LW.map((w,i)=>`<b class="${i<love?'ok':''}">${i<love?w:'?'}</b>`).join('');
+function resetVoice(){love=0;done=false;K={a:0,drag:null,cat:0,seen:-1,t:0,pop:0};$('vt').textContent='23:59';$('vSay').textContent='วางนิ้วบนหน้าปัด แล้วหมุนวนไปทางขวา';$('help').hidden=true;drawLove()}
+const hand=()=>-Math.PI/2-.105+K.a*(1+.105/(3*TAU)),geo=()=>{const w=$('ck').clientWidth,h=$('ck').clientHeight,r=Math.min(w,h)/2-10;return{x:w/2,y:h/2,r}};
+function turn(d){if(done||K.cat||d<=0)return;K.a+=Math.min(d,.6);const n=Math.floor(K.a/TAU+1e-6);
+  if(K.seen<love&&K.a>love*TAU+3.4){K.seen=love;K.cat=3;$('vSay').textContent='กอลัมน์กระโดดเกาะเข็ม แตะไล่ 3 ที';tease('cat','เมี้ยว ขอนั่งหน่อย',true);return}
+  if(n>love){love=n;drawLove();for(let i=0;i<love*2;i++)burst(innerWidth*(.1+Math.random()*.8),innerHeight*(.1+Math.random()*.35),.3+love*.2);$('vSay').textContent=['','ได้คำแรกแล้ว หมุนต่อเลย','อีกรอบเดียวถึงเที่ยงคืน','รักอ้วนที่สุด'][love];
+    if(love>=3){done=true;K.a=3*TAU;$('help').hidden=true;$('vt').textContent='00:00';yearBurst();setTimeout(()=>adv('voice'),3800)}}}
+function shoo(){if(!K.cat)return;K.pop=.2;if(--K.cat===0)$('vSay').textContent='กอลัมน์ไปแล้ว หมุนต่อได้เลย';else $('vSay').textContent=`อีก ${K.cat} ที`}
+const cat=()=>{const g=geo(),a=hand();return{x:g.x+Math.cos(a)*g.r*.62,y:g.y+Math.sin(a)*g.r*.62}};
+const ckA=e=>{const b=$('ck').getBoundingClientRect(),g=geo();return Math.atan2(e.clientY-b.top-g.y,e.clientX-b.left-g.x)};
+$('ck').onpointerdown=e=>{e.preventDefault();try{$('ck').setPointerCapture(e.pointerId)}catch{}const b=$('ck').getBoundingClientRect(),q=cat();if(K.cat&&Math.hypot(e.clientX-b.left-q.x,e.clientY-b.top-q.y)<62)shoo();K.drag=ckA(e)};
+$('ck').onpointermove=e=>{if(K.drag==null)return;const a=ckA(e);let d=a-K.drag;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;K.drag=a;turn(d)};
+$('ck').onpointerup=$('ck').onpointercancel=()=>K.drag=null;
+$('ck').onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(.25)}if(e.key===' '){e.preventDefault();shoo()}};
+$('help').onclick=()=>{K.cat=0;K.seen=love;for(let i=0;i<6;i++)turn(.55);tease('hint','มา แยมช่วยหมุนครึ่งรอบ')};
+function clock(dt,t){const[c,w,h]=fit($('ck')),{x,y,r}=geo();c.clearRect(0,0,w,h);K.t+=dt;if(K.t>15&&!done)$('help').hidden=false;K.pop=Math.max(0,K.pop-dt);
+  if(!done&&(K.drag==null||K.cat))K.a=Math.max(love*TAU,K.a-dt*(K.cat?.5:.3));
+  const ring=(R,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,R,0,TAU);c.fill()};ring(r+8,'#5e2f33');ring(r,'#ffd08a');ring(r-10,'#fff1d9');
+  c.strokeStyle='#ff6f7d';c.lineWidth=12;c.beginPath();c.arc(x,y,r-20,-Math.PI/2,-Math.PI/2+(done?TAU:K.a%TAU));c.stroke();
+  for(let i=0;i<60;i++){const a=i*TAU/60,q=i%5?5:12;c.strokeStyle='#5a2f2b';c.lineWidth=i%5?1.5:4;c.beginPath();c.moveTo(x+Math.cos(a)*(r-30),y+Math.sin(a)*(r-30));c.lineTo(x+Math.cos(a)*(r-30-q),y+Math.sin(a)*(r-30-q));c.stroke()}
+  c.fillStyle='#3b2027';c.font=`700 ${Math.round(r*.15)}px Silkscreen,monospace`;c.textAlign='center';c.textBaseline='middle';[[12,0,-1],[3,1,0],[6,0,1],[9,-1,0]].forEach(([n,a,b])=>c.fillText(n,x+a*(r-60),y+b*(r-60)));c.textBaseline='alphabetic';
+  const H=(a,l,k,f)=>{c.strokeStyle=f;c.lineWidth=k;c.lineCap='round';c.beginPath();c.moveTo(x-Math.cos(a)*14,y-Math.sin(a)*14);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();c.lineCap='butt'};
+  H(-Math.PI/2-.04*(1-K.a/(3*TAU)),r*.4,11,'#3b2027');const a=hand();H(a,r*.7,8,'#c94f5c');ring(10,'#3b2027');
+  mid(c,HEART,x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7,5,{X:'#ff6f7d'});
+  if(K.cat){const q=cat();mid(c,IC.cat,q.x+(K.pop?Math.sin(t*60)*5:0),q.y,12-(3-K.cat)*1.5)}}
 
 /* หัวหน้าโจรแอบโผล่ แตะทันจะได้เบาะแส */
 const BP={...TP,D:'#b5823f',T:'#ffd08a'},TH={},clue=new Set();try{JSON.parse(localStorage.getItem('ny70c')||'[]').forEach(k=>clue.add(k))}catch{}
@@ -534,14 +554,14 @@ const saveClue=()=>{try{localStorage.setItem('ny70c',JSON.stringify([...clue]))}
 const CL={room:['rSay','หัวหน้าโจรหนีไปได้ แต่ทำโบว์สีชมพูตกไว้','โบว์สีชมพู'],kitchen:['kSay','หัวหน้าโจรหนีไปอีกแล้ว ปากเลอะครีมเค้กด้วย','ปากเลอะครีม'],dark:['dSay','หัวหน้าโจรวิ่งหายไป เสียงหัวเราะคุ้นมาก','เสียงหัวเราะคุ้นๆ']};
 document.querySelectorAll('.th').forEach(g=>{TH[g.dataset.t]=g;let h='';THIEF.forEach((q,j)=>[...q].forEach((c,i)=>{if(c!=='.')h+=`<rect x="${i*3}" y="${j*3}" width="3.1" height="3.1" fill="${BP[c]}"/>`}));g.innerHTML='<g>'+h+'</g>';g.onclick=()=>{if(g.classList.contains('up'))caught(g.dataset.t)}});
 function caught(k){TH[k].classList.remove('up');clue.add(k);saveClue();$(CL[k][0]).textContent=CL[k][1]}
-function peek(n){const g=TH[cur];if(g)g.classList.toggle('up',!clue.has(cur)&&n%5200>3700)}
+function peek(n){const g=TH[cur];if(g)g.classList.toggle('up',!clue.has(cur)&&n%5200>2900)}
 
 /* เฉลยหัวหน้าโจร แตะเปิดทีละชั้น */
 const TB=[...THIEF,'.STTTTTTTTS.','..TTTTTTTT..'],YM=SUAY.map((q,i)=>i===4?'.HHDDDDDDHH.':i===5?'.HDWWDDWWDH.':i===6?'.HDDDDDDDDH.':q);
 let RV={k:0,a:0,fly:[]};
 function rvText(){const k=RV.k;$('rT').textContent=['เดี๋ยวก่อน คดียังไม่ปิด','เอ๊ะ ผมยาวคุ้นๆ','หัวหน้าโจรคือแยมเอง'][k];
   $('rP').textContent=['จับหัวหน้าโจรที่ขโมยปี 2570 ได้แล้ว','เหลือหน้ากากอีกชั้นเดียว','แอบเก็บปี 2570 ไว้ เพราะอยากเปิดพร้อมอ้วนคนเดียว'][k];$('rB').textContent=['ถอดหมวก','เปิดหน้ากาก','อ่านคำสารภาพ'][k];
-  $('clues').innerHTML=Object.keys(CL).map(c=>`<span>${clue.has(c)?CL[c][2]:'เบาะแสที่พลาดไป'}</span>`).join('')}
+  $('clues').innerHTML=Object.keys(CL).map(c=>`<span class="${clue.has(c)?'ok':''}">${CL[c][2]}</span>`).join('')}
 $('rB').onclick=()=>{if(RV.k===2)return adv('reveal');RV.fly.push({k:RV.k,x:0,y:0,vx:RV.k?-150:170,vy:-330});RV.k++;RV.a=.5;rvText();if(RV.k===2){for(let i=0;i<6;i++)burst(innerWidth*Math.random(),innerHeight*(.1+Math.random()*.4),.7)}};
 $('rv').onclick=()=>{if(RV.k<2)$('rB').click()};
 function reveal(dt,t){const[c,w,h]=fit($('rv')),g=h-44,z=Math.min(12,(h-90)/17),x=w/2-6*z,y=g-16*z;scene(c,w,h,-w/2,t,g);
@@ -555,7 +575,7 @@ function reveal(dt,t){const[c,w,h]=fit($('rv')),g=h-44,z=Math.min(12,(h-90)/17),
 /* ด่านไขคดีเพิ่ม */
 const press=(g,f)=>{g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
 const EV={1:'เส้นผมยาวสีน้ำตาลติดอยู่ที่จาน',2:'รอยลิปสีชมพูบนแก้วนม',3:'โน้ตเขียนว่า “เค้กแยม ห้ามอ้วนกิน” ลายมือดูมีพิรุธ'};let ev=new Set();
-document.querySelectorAll('#kitchen [data-e]').forEach(g=>press(g,()=>{ev.add(g.dataset.e);g.classList.add('got');$('kSay').textContent=EV[g.dataset.e];if(ev.size===3&&$('who').hidden){$('kP').textContent='หลักฐานครบแล้ว ใครคือคนร้าย';$('who').hidden=false;$('who').scrollIntoView({block:'nearest'})}}));
+document.querySelectorAll('#kitchen [data-e]').forEach(g=>press(g,()=>{ev.add(g.dataset.e);g.classList.add('got');$('kSay').textContent=EV[g.dataset.e];if(ev.size===3&&$('who').hidden){$('kP').textContent='หลักฐานครบแล้ว ใครคือคนร้าย';$('who').hidden=false}}));
 $('who').onclick=e=>{const w=e.target.dataset.w;if(w==null||$('who').dataset.d)return;if(w==='2'){$('who').dataset.d=1;$('kSay').textContent='แยมสารภาพ กินเองทั้งก้อนแล้วกะจะโทษอ้วน';setTimeout(()=>{adv('kitchen')},2400)}else{shake(e.target);$('kSay').textContent=w==='0'?'กอลัมน์หลับอยู่ตรงนั้นทั้งคืน มีพยาน':'ปิ๊กบริสุทธิ์ จะยอมรับแทนทำไม'}};
 const DK=[...document.querySelectorAll('#dark [data-o]')],dsv=document.querySelector('#dark svg'),OC={กุญแจ:[168,246],จดหมาย:[281,207],นาฬิกา:[180,70],ถุงเท้า:[114,363]};let dg=new Set(),lx=180,ly=200;
 const drawList=()=>$('list').innerHTML=Object.keys(OC).map(k=>`<span class="${dg.has(k)?'ok':''}">${k}</span>`).join('');
@@ -644,12 +664,12 @@ function meet(t){const[c,w,h]=fit($('mv')),g=h-Math.max(80,h*.12),ox=who==='Y'?-
 /* เริ่ม */
 $('go').onclick=()=>go('lock');
 let taps=0;$('stuck').onclick=()=>{if(++taps===5)$('jump').hidden=false};
-$('jump').innerHTML=FLOW.map(k=>`<button class="alt" data-j="${k}">${{lock:'รหัส',room:'ห้องนอน',kitchen:'ครัว',dark:'ไฟฉาย',name:'ชื่อ',cipher:'จดหมายลับ',boss:'บอส',voice:'บอกรัก',reveal:'เฉลยโจร',end:'จดหมาย'}[k]||(k[0]==='g'?GAMES[k[1]].n:k[0]==='m'?'ภารกิจ '+(+k[1]+1):'คูปอง '+(+k[1]+1))}</button>`).join('');
+$('jump').innerHTML=FLOW.map(k=>`<button class="alt" data-j="${k}">${{lock:'รหัส',room:'ห้องนอน',kitchen:'ครัว',dark:'ไฟฉาย',name:'ชื่อ',cipher:'จดหมายลับ',boss:'บอส',voice:'หมุนนาฬิกา',reveal:'เฉลยโจร',end:'จดหมาย'}[k]||(k[0]==='g'?GAMES[k[1]].n:k[0]==='m'?'ภารกิจ '+(+k[1]+1):'คูปอง '+(+k[1]+1))}</button>`).join('');
 $('jump').onclick=e=>{if(e.target.dataset.j)go(e.target.dataset.j)};
 let last=performance.now(),eb=0;
 function tick(n){const dt=Math.min(.05,(n-last)/1000),t=calm?0:n/1000;last=n;
   if(cur==='home'){const[c,w,h]=fit($('sky')),g=h-Math.max(70,h*.11);scene(c,w,h,-w/2,t,g);const s=Math.max(5,Math.min(9,h/95));const far=Math.min(w*.36,230);man(c,SUAY,w/2-far-6*s,g,s,P2,0);man(c,PIK,w/2+far-6*s,g,s,P1,0,true)}
-  if(cur==='game')game(dt,n/1000);if(cur==='two')two(dt,n/1000);if(cur==='meet')meet(n/1000);if(cur==='reveal')reveal(dt,n/1000);if(cur==='mission')msDraw(dt,n/1000);peek(n);
+  if(cur==='game')game(dt,n/1000);if(cur==='two')two(dt,n/1000);if(cur==='meet')meet(n/1000);if(cur==='reveal')reveal(dt,n/1000);if(cur==='voice')clock(dt,n/1000);if(cur==='mission')msDraw(dt,n/1000);peek(n);
   if(cur==='end'&&!calm){eb-=dt;if(eb<=0){burst(innerWidth*Math.random(),innerHeight*.25*Math.random()+30,.35);eb=1.6}}
   fx(dt);requestAnimationFrame(tick)}
 const s0=load();
