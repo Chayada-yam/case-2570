@@ -196,10 +196,10 @@ button.on{background:var(--sun);color:var(--deep);box-shadow:0 5px 0 #b5823f}
 <section class="s" id="duel" hidden>
   <h2 id="dT"></h2>
   <p id="dP" aria-live="polite"></p>
-  <canvas id="dl" tabindex="0" role="img" aria-label="ลานดวลสามเลน แตะเพื่อหลบ กดปาเพื่อโจมตี"></canvas>
+  <canvas id="dl" tabindex="0" role="img" aria-label="ลานดวลสามเลน แตะเพื่อหลบ กดอาวุธเพื่อโจมตี"></canvas>
   <div id="wp" hidden></div>
   <div id="dQ" hidden></div>
-  <div class="row" id="dB"><button id="dS">ไม้ตาย</button><button id="dR">พร้อมดวล</button><button class="alt" id="dA">สู้กับคอมแทน</button><button id="dN"></button><button class="alt" id="dM">ขอแก้มือ</button></div>
+  <div class="row" id="dB"><button id="dS">ไม้ตาย</button><button id="dR">พร้อมดวล</button><button class="alt" id="dA">สู้กับคอมแทน</button><button id="dN"></button><button class="alt" id="dM">ขอแก้มือ</button><button class="alt" id="dH">กลับหน้าแรก</button></div>
 </section>
 
 <style>#rv{width:min(420px,100%);height:min(46vh,340px);border-radius:14px;cursor:pointer}#clues{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#clues .ok{background:var(--sun)!important;color:var(--deep)!important}#clues span{background:var(--deep);border-radius:8px;padding:6px 14px;color:var(--soft)}</style>
@@ -265,6 +265,7 @@ const C={
   letter:['ถึงไออ้วน','เก่งมาก ไขคดีได้ด้วย ความจริงปี 2570 ไม่ได้หายไปไหนหรอก แยมแค่แอบเก็บไว้ อยากให้อ้วนเป็นคนเปิดมันด้วยกัน','ขอบคุณที่อยู่ด้วยกันมาทั้งปีนะ ทั้งวันที่ดีและวันที่แยมงอน ปีหน้าก็ฝากง้อต่อด้วย','รักนะ']
 };
 /* ------------------------------------------- */
+CanvasRenderingContext2D.prototype.roundRect??=function(x,y,w,h){this.rect(x,y,w,h)};
 const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ลำดับทั้งเรื่อง g = มินิเกม, m = ภารกิจ, c = คูปอง */
 const FLOW=['lock','room','g0','m0','kitchen','g1','c0','dark','g2','m1','name','g3','c1','cipher','g4','m2','g5','c2','boss','duel','reveal','end'], NY=Date.UTC(2026,11,31,17);
@@ -550,9 +551,9 @@ const side0=()=>({l:1,x:1,hp:HP,hit:0,sh:0,wet:0});
 function duelInit(){const r=step==='duel'?'P':'Y';D={r,ph:'wait',m:0,me:side0(),op:side0(),out:[],inc:[],cd:0,sp:0,rd:false,ord:false,seen:0,ai:false,t0:Date.now(),cn:3,shk:0,txt:[],aiT:1,aiM:.6,dead:0,hel:0,w:[0,0,0,0,0],up:[0,0,0],qz:0,qi:-1,qt:0,qr:null,hi:0,aw:[0,0,0,0,0]};
   $('dT').textContent=r==='P'?'ดวลกับหัวหน้าโจร':'แยมคือหัวหน้าโจร';netOn();dUI()}
 const dBtn=(id,on,t)=>{$(id).hidden=!on;if(t)$(id).textContent=t};
-const opName=()=>D.r==='P'?'แยม':'ปิ๊ก',near2=()=>Date.now()-D.seen<4000;
+const opName=()=>D.r==='P'?'แยม':'ปิ๊ก',near2=()=>Date.now()-D.seen<6000;
 function dUI(){const w=D.ph==='wait',pl=D.ph==='play'||D.ph==='cd',ov=D.ph==='over',P=D.r==='P';
-  $('wp').hidden=!pl;dBtn('dS',pl);if(D.ph!=='quiz')$('dQ').hidden=true;dBtn('dR',w&&!D.rd&&(near2()||D.ai));dBtn('dA',P&&!D.ai&&(w&&!near2()&&Date.now()-D.t0>6000||(pl||D.ph==='quiz')&&!near2()));dBtn('dM',ov);dBtn('dN',ov&&P,D.win?'จับตัวหัวหน้าโจร':'ยอมแพ้ แล้วไปต่อ');
+  $('wp').hidden=!pl;dBtn('dS',pl);if(D.ph!=='quiz')$('dQ').hidden=true;dBtn('dR',w&&!D.rd&&(near2()||D.ai));dBtn('dA',P&&!D.ai&&(w&&!near2()&&Date.now()-D.t0>6000||(pl||D.ph==='quiz')&&!near2()));dBtn('dM',ov);dBtn('dH',!P&&(w||ov));dBtn('dN',ov&&P,D.win?'จับตัวหัวหน้าโจร':'ยอมแพ้ แล้วไปต่อ');
   $('dS').disabled=D.sp<5;$('dS').style.opacity=D.sp<5?.45:1;$('dS').textContent=(D.sp<5?`ไม้ตาย ${Math.floor(D.sp)}/5`:'ไม้ตาย '+WP[5].n[P?0:1]);
   let m='';if(w)m=near2()?(D.rd?`รอ${opName()}กดพร้อม`:`${opName()}มาแล้ว กดพร้อมทั้งสองเครื่อง`):P?(linkUp()?'ชวนแยมเข้ามาเล่นเป็นหัวหน้าโจร':'กำลังเชื่อมสองเครื่อง'):(linkUp()?'รอปิ๊กไขคดีมาถึงด่านสุดท้าย เปิดหน้านี้ค้างไว้':'กำลังเชื่อมสองเครื่อง');
   if(pl)m=!D.ai&&!near2()?`สัญญาณ${opName()}หายไป รอสักครู่`:'แตะเลนเพื่อหลบ กดอาวุธเพื่อโจมตี';
@@ -561,7 +562,9 @@ function dUI(){const w=D.ph==='wait',pl=D.ph==='play'||D.ph==='cd',ov=D.ph==='ov
   if($('dP').textContent!==m)$('dP').textContent=m}
 function dStart(m){Object.assign(D,{m,ph:'cd',cn:3.2,me:side0(),op:side0(),out:[],inc:[],sp:0,rd:false,dead:0,txt:[],w:[0,0,0,0,0],aw:[0,0,0,0,0],up:[0,0,0],qz:0,qi:-1,qr:null,hi:0});wpUI();dUI()}
 function got1(o){if(cur!=='duel'||D.ai||!o||o.r===D.r||typeof o.i!=='number')return;const k=o.s+o.i;if(NET.seen.has(k))return;NET.seen.add(k);if(NET.seen.size>3000)NET.seen.clear();D.seen=Date.now();
-  if(o.t==='h'){D.ord=!!o.rd;if(D.r==='Y'&&D.ph==='wait'&&D.rd&&(o.ph==='cd'||o.ph==='play')&&o.m!==D.m)dStart(o.m);if(D.r==='P'&&D.ph==='wait'&&D.rd&&D.ord){dStart(1+Math.floor(Math.random()*1e9));tx({t:'go'})}}
+  if(o.s!==D.os){D.os=o.s;D.hi=0;D.li=0}if(o.i<D.li&&o.t==='h')return;D.li=Math.max(D.li,o.i);
+  if(o.t==='h'&&D.r==='Y'&&o.ph==='wait'&&['cd','play','quiz'].includes(D.ph)&&o.m!==D.m){D.ph='wait';D.m=0;D.rd=true;D.inc=[];D.out=[];dUI();fitS(true)}
+  if(o.t==='h'){D.ord=!!o.rd;if(D.r==='Y'&&D.ph==='wait'&&D.rd&&['cd','play','quiz'].includes(o.ph)&&o.m!==D.m)dStart(o.m);if(D.r==='P'&&D.ph==='wait'&&D.rd&&D.ord){dStart(1+Math.floor(Math.random()*1e9));tx({t:'go'})}}
   if(o.t==='go'&&D.r==='Y'&&D.ph==='wait'&&D.rd)return dStart(o.m);
   if(o.m!==D.m||!D.m)return;
   if(D.r==='Y'){if((o.t==='q'||o.t==='h'&&o.ph==='quiz')&&(D.ph==='play'||D.ph==='quiz')&&o.q>=0&&!D.qz&&(D.ph==='play'||o.q!==D.qi)){if(D.ph==='play')qPause();D.qi=o.q;D.qr=null;D.qt=15;dUI()}
@@ -598,13 +601,14 @@ $('dS').onpointerdown=e=>{e.preventDefault();fire(5)};
 $('dR').onclick=()=>{D.rd=true;if(D.ai)dStart(1);else tx({t:'h',l:D.me.l,hp:D.me.hp,rd:1,ph:D.ph});dUI()};
 $('dA').onclick=()=>{D.ai=true;if(D.ph==='wait')dStart(1);dUI()};
 $('dM').onclick=()=>{D.ph='wait';D.m=0;D.t0=Date.now();if(D.ai)return dStart(1);D.rd=true;dUI()};
+$('dH').onclick=()=>show('home');
 $('dN').onclick=()=>{netOff();adv('duel')};
 addEventListener('keydown',e=>{if(cur!=='duel')return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){D.me.l=Math.max(0,Math.min(2,D.me.l+(e.key==='ArrowLeft'?-1:1)));tx({t:'l',l:D.me.l})}if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();fire(0)}if(/^[1-5]$/.test(e.key))fire(+e.key-1)});
 function duelAI(dt){if((D.aiM-=dt)<=0){const dg=D.out.find(b=>b.p>.35&&b.L.includes(D.op.l));if(dg&&Math.random()<.5)D.op.l=[0,1,2].filter(l=>!dg.L.includes(l))[0];else if(Math.random()<.5)D.op.l=Math.random()*3|0;D.aiM=.35+Math.random()*.4}
   D.aw=D.aw.map(v=>v-dt);const th=D.out.find(b=>b.p>.6&&b.L.includes(D.op.l));if(th&&D.aw[4]<0&&Math.random()<dt*2.2){D.op.sh=1;D.aw[4]=7}
   if((D.aiT-=dt)<=0){const c=[3,1,2].filter(k=>D.aw[k]<0),k=Math.random()<.07?5:c.length&&Math.random()<.45?c[Math.random()*c.length|0]:0;D.aw[k]=WP[k].cd*1.5;const l=Math.random()<.62?D.me.l:Math.random()*3|0;D.op.l=l;D.inc.push({L:lanes(k,l,D.me.l),k,u:0,p:0});D.aiT=.7+Math.random()*.6}}
 function duel(dt,t){const[c,w,h]=fit($('dl')),Z=h/380;W2=w/Z;const W=W2,H=380;c.scale(Z,Z);
-  D.hel-=dt;if(D.hel<=0&&!D.ai){D.hel=.8;tx({t:'h',l:D.me.l,hp:D.me.hp,rd:D.rd?1:0,ph:D.ph,q:D.qi,qz:D.qz});dUI()}
+  if(Date.now()-D.hel>800&&!D.ai){D.hel=Date.now();tx({t:'h',l:D.me.l,hp:D.me.hp,rd:D.rd?1:0,ph:D.ph,q:D.qi,qz:D.qz});dUI()}
   if(D.ph==='cd'&&(D.cn-=dt)<=0){D.ph='play';dUI()}
   if(D.ph==='play'){D.w=D.w.map(v=>Math.max(0,v-dt));[...$('wp').children].forEach((b,i)=>{b.firstChild.style.transform=`scaleY(${D.w[i]/WP[i].cd})`});const o=D.sp;D.sp=Math.min(5,D.sp+dt*.12);if(Math.floor(o)!==Math.floor(D.sp))dUI();if(D.hold&&D.w[0]<=0)fire(0);if(D.ai)duelAI(dt);
     if(D.r==='P'&&!D.qz&&D.me.hp>0&&D.op.hp>0&&(D.me.hp<=HP/2||D.op.hp<=HP/2)){qPause();qAsk(0)}
@@ -680,8 +684,10 @@ $('sy').innerHTML=SO.map(k=>`<button data-k="${k}">${KEY[k][1]}</button>`).join(
 $('sy').onclick=e=>{const k=e.target.dataset.k;if(k==null||ci>=5)return;if(+k===MSG[ci]){ci++;drawMsg();$('cSay').textContent='';if(ci===5){$('cSay').textContent='รักอ้วนมากที่สุด';setTimeout(()=>{adv('cipher')},2200)}}else{shake($('msg'));$('cSay').textContent='ยังไม่ใช่ ลองดูการ์ดอีกที'}};
 const CASE={
   kitchen(){ev=new Set();document.querySelectorAll('#kitchen .got').forEach(g=>g.classList.remove('got'));$('who').hidden=true;delete $('who').dataset.d;$('kSay').textContent='';$('kP').textContent='เค้กหายไปทั้งก้อนตอนตีหนึ่ง แตะหาหลักฐานในครัว 3 ชิ้น'},
-  room(){$('rSay').textContent=''},
+  room(){$('rSay').textContent='';got.clear();$('hint').textContent='ขอคำใบ้';spots.forEach(s=>s.querySelector('text').classList.remove('hit'));drawFound()},
   reveal(){RV={k:0,a:0,fly:[]};rvText()},
+  lock(){typed='';miss=0;drawCode();$('lockSay').textContent=''},
+  name(){clearWord()},
   dark(){$('dSay').textContent='';dg=new Set();DK.forEach(g=>g.classList.remove('taken'));drawList()},
   cipher(){ci=0;$('cSay').textContent='';drawMsg();drawKeys(-1)},
   end(){$('wallet').innerHTML=C.coupons.map(k=>`<div><span>${k}</span><small>ใช้ได้ 1 ครั้ง</small></div>`).join('');if(C.photo){$('pi').src=C.photo;$('pi').hidden=false;$('pc').hidden=true}else{const c=$('pc').getContext('2d');scene(c,560,420,-280,1,350);man(c,SUAY,148,350,12,P2,0);man(c,PIK,268,350,12,P1,0,true);mid(c,HEART,280,110,8)}}};
@@ -740,7 +746,7 @@ let who='P',walkAt=0,arrived=false;const WALK=5;
 function meetReset(){walkAt=0;arrived=false;$('mReady').hidden=false;$('go').hidden=$('mAgain').hidden=$('song').hidden=true;$('mThief').hidden=who!=='Y';$('mThief').className='alt';$('mBig').textContent='';
   $('mT').textContent=who==='Y'?'แยมกำลังจะไปหาอ้วน':'รอแยมอยู่ตรงนี้นะ';
   $('mP').textContent=who==='Y'?'วางขอบขวาของเครื่องนี้ชิดเครื่องปิ๊ก แล้วกดพร้อมทั้งสองเครื่อง':'ถือไว้ให้ขอบซ้ายชิดเครื่องแยม แล้วกดพร้อมทั้งสองเครื่อง'}
-document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{who=b.dataset.who;if(who==='Y')step='';meetReset();show('meet')});
+document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{who=b.dataset.who;if(who==='Y'){step='';save('home')}meetReset();show('meet')});
 /* เพลงของเรา เล่นในหน้านี้เลยเมื่ออยู่บนเว็บของเราเอง (GitHub Pages) */
 function songBox(){if(!/github\.io$/.test(location.hostname))return false;if(!$('yt')){const d=document.createElement('div');d.id='yt';d.innerHTML='<iframe src="https://www.youtube.com/embed/YauIqF1RjIM?playsinline=1&loop=1&playlist=YauIqF1RjIM" title="เพลงของเรา" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';document.body.append(d);document.body.classList.add('yt')}return true}
 $('mThief').onclick=()=>{step='';show('duel')};
@@ -752,6 +758,10 @@ function meet(t){const[c,w,h]=fit($('mv')),g=h-Math.max(80,h*.12),ox=who==='Y'?-
   const n=walkAt&&k<0?String(Math.ceil(-k)):'';if($('mBig').textContent!==n)$('mBig').textContent=n;
   if(walkAt&&k>=0&&!arrived&&$('mP').dataset.w!==String(walkAt)){$('mP').dataset.w=walkAt;$('mP').textContent=who==='Y'?'ไปแล้วนะ':'แยมกำลังเดินมา'}
   if(p>=1&&!arrived){arrived=true;if(who==='P'){$('mT').textContent='แยมมาถึงแล้ว';$('mP').textContent='ไปไขคดีด้วยกันนะไออ้วน';$('go').hidden=false;for(let i=0;i<4;i++)burst(w*(.15+Math.random()*.7),h*(.25+Math.random()*.3),.5)}else{$('mT').textContent='แยมอยู่กับอ้วนแล้ว';$('mP').textContent='กดเปิดเพลง แล้วแปลงร่างรออ้วนที่ด่านสุดท้าย';$('mThief').className='';if(!songBox())$('song').hidden=false;$('mAgain').hidden=false}}}
+
+/* กันจอดับระหว่างเล่น (ถ้าเครื่องรองรับ) */
+let wl=null;const awake=async()=>{try{if(!wl||wl.released)wl=await navigator.wakeLock?.request('screen')}catch{}};
+addEventListener('click',awake);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wl)awake()});
 
 /* เริ่ม */
 $('go').onclick=()=>go('lock');
